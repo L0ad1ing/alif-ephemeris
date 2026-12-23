@@ -4,7 +4,9 @@ IAU Working Group on Star Names list.
 Hipparcos: positions and proper motions at epoch J1991.25 (ICRS), all 9,831 stars brighter than V 6.6.
 IAU names: the official proper names (Creative Commons Attribution, credited in NOTICE).
 
-Run:  python tools/build_stars.py     (needs data/raw/hipparcos_bright.txt and data/raw/IAU-CSN.txt)
+Colours: the Johnson B-V colour index from the same Hipparcos table, by tools/fetch_star_colours.py (NaN where not measured).
+
+Run:  python tools/build_stars.py     (needs data/raw/hipparcos_bright.txt, hipparcos_bv.txt and IAU-CSN.txt)
 """
 import numpy as np
 
@@ -23,6 +25,14 @@ for line in open("data/raw/hipparcos_bright.txt", encoding="utf-8"):
     vmag.append(vals[5])
 hip = np.array(hip)
 print(len(hip), "Hipparcos stars")
+
+colour = {}
+for line in open("data/raw/hipparcos_bv.txt", encoding="utf-8").read().splitlines()[1:]:
+    h, b, _ = line.split("|")
+    if b:
+        colour[int(h)] = float(b)
+bv = np.array([colour.get(int(h), np.nan) for h in hip])
+print(int(np.isfinite(bv).sum()), "with a B-V colour")
 
 # 2. IAU names. Names and designations are left-aligned fixed columns; the numbers are right-aligned,
 #    so the HIP number is taken with a pattern.
@@ -46,6 +56,6 @@ name_arr = np.array([names.get(int(h), ("", "", ""))[0] for h in hip])
 desig_arr = np.array([names.get(int(h), ("", "", ""))[1] for h in hip])
 con_arr = np.array([names.get(int(h), ("", "", ""))[2] for h in hip])
 np.savez_compressed("src/alif_ephemeris/data/stars.npz", hip=hip, ra=np.array(ra), dec=np.array(dec),
-                    plx=np.array(plx), pmra=np.array(pmra), pmdec=np.array(pmdec), vmag=np.array(vmag),
+                    plx=np.array(plx), pmra=np.array(pmra), pmdec=np.array(pmdec), vmag=np.array(vmag), bv=bv,
                     name=name_arr, designation=desig_arr, constellation=con_arr)
 print("named stars in file:", int((name_arr != "").sum()))

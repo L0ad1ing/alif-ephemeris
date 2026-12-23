@@ -125,3 +125,12 @@ def test_mean_node_and_apogee_follow_the_published_polynomials():
     assert abs(float(lat) - 5.145396 * np.sin(np.radians(83.3532465 + 180.0 - 125.0445479))) < 0.05
     # the node regresses by about 19.34 degrees a year
     assert abs((float(L.mean_node(2451545.0 + 365.25)) - float(L.mean_node(2451545.0)) + 180) % 360 - 180 + 19.3414) < 0.001
+
+
+def test_star_colours():
+    from alif_ephemeris import stars as st
+    assert abs(st.find("Betelgeuse").color_index - 1.5) < 0.01        # orange-red
+    assert abs(st.find("Rigel").color_index + 0.03) < 0.01            # blue-white
+    assert st.find("Praesepe").color_index is None                    # a cluster has no single colour
+    bv = st._catalogue()["bv"]
+    assert int(np.isnan(bv).sum()) == 7                               # 3 unmeasured stars and 4 clusters

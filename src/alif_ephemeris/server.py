@@ -94,7 +94,8 @@ def handle(path: str, query: dict) -> dict:
     if path == "/api/star":
         jd = _jd(query)
         res = swe.fixstar_ut(query["name"][0], jd, swe.FLG_SWIEPH)
-        return {"name": res[1], "jd_ut": jd, "longitude": res[0][0], "latitude": res[0][1]}
+        return {"name": res[1], "jd_ut": jd, "longitude": res[0][0], "latitude": res[0][1],
+                "color_index": swe.stars.find(swe._star_key(query["name"][0])).color_index}
     if path == "/api/riseset":
         body = query.get("body", ["sun"])[0].lower()
         target = BODIES[body] if body in BODIES else query["body"][0]

@@ -9,7 +9,7 @@ None of these files are committed (except the small ones in `src/alif_ephemeris/
 | `src/alif_ephemeris/data/deltat_predicted_usno.txt` | https://maia.usno.navy.mil/ser7/deltat.preds | 2 KB | US Government, public domain |
 | `src/alif_ephemeris/data/deltat_smh_splines.npz` | Stephenson, Morrison, Hohenkerk (2016), table S15, 2020 update | 5 KB | Published model parameters |
 | `src/alif_ephemeris/data/planet_centres.npz` | Refit of NASA satellite kernels (jup365, sat441, ura184, nep098, plu060) by `tools/build_planet_centres.py` | 17 MB | NASA/JPL, public domain |
-| `src/alif_ephemeris/data/stars.npz` | ESA Hipparcos (via NASA HEASARC `hipparcos` table) + IAU-CSN star names, by `tools/build_stars.py` | 260 KB | ESA public data; IAU names CC BY |
+| `src/alif_ephemeris/data/stars.npz` | ESA Hipparcos (via NASA HEASARC `hipparcos` table; colours by `tools/fetch_star_colours.py`) + IAU-CSN star names, by `tools/build_stars.py` | 296 KB | ESA public data; IAU names CC BY |
 | `src/alif_ephemeris/data/equinox_terms.npz` | IERS Conventions 2010 table 5.2e, by `tools/export_ee_tables.py` | 3 KB | International standard |
 | `src/alif_ephemeris/data/smallbodies.npz` | NASA JPL Horizons orbit solutions for 6 bodies, `tools/build_smallbodies.py` | 10 MB | NASA/JPL, public domain |
 | `src/alif_ephemeris/data/star_bayer.txt` | Bayer codes of the IAU-named stars, by `tools/build_bayer.py` (from IAU-CSN) | 4 KB | IAU names CC BY |

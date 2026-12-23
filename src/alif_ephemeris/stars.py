@@ -33,7 +33,7 @@ def _catalogue():
     clusters = [("Praesepe Cluster", 130.030, 19.982, 3.7), ("Aculeus", 265.068, -32.200, 4.2),
                 ("Spiculum", 271.119, -24.367, 4.6), ("Facies", 279.095, -23.904, 5.1)]
     n = len(cat["hip"])
-    for key, col in (("hip", None), ("ra", None), ("dec", None), ("plx", 0.0), ("pmra", 0.0), ("pmdec", 0.0), ("vmag", None),
+    for key, col in (("hip", None), ("ra", None), ("dec", None), ("plx", 0.0), ("pmra", 0.0), ("pmdec", 0.0), ("vmag", None), ("bv", np.nan),
                      ("name", None), ("designation", ""), ("constellation", "")):
         extra = []
         for k, (nm, ra, dec, mag) in enumerate(clusters):
@@ -55,6 +55,7 @@ class Star:
     constellation: str
     magnitude: float
     index: int
+    color_index: float | None = None    # Johnson B-V: about -0.3 blue-white, 0.6 like the Sun, 1.5 and up orange-red
 
 
 @lru_cache(maxsize=1)
@@ -99,8 +100,9 @@ def find(key) -> Star:
             i = cat["_by_hip"].get(hip) if hip else None
     if i is None:
         raise KeyError(f"star {key!r} not found (Hipparcos stars brighter than V 6.6 and IAU names)")
+    bv = float(cat["bv"][i])
     return Star(int(cat["hip"][i]), str(cat["name"][i]), str(cat["designation"][i]),
-                str(cat["constellation"][i]), float(cat["vmag"][i]), int(i))
+                str(cat["constellation"][i]), float(cat["vmag"][i]), int(i), None if np.isnan(bv) else bv)
 
 
 def named_stars():

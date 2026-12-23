@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Star colours: `stars.find("Betelgeuse").color_index` gives the measured B-V colour index from the Hipparcos catalogue.
+  About -0.3 is blue-white, 0.6 is like the Sun, 1.5 and up is orange-red. 9,824 of the 9,827 stars have one; it is
+  `None` for the rest and for star clusters. Star places, brightness and names have not changed.
+- `/api/star` also returns `color_index`.
+
 ## 1.2.1
 
 - Now on PyPI: `pip install alif-ephemeris`. The README says so. No change to the code or the results.

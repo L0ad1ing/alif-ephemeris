@@ -27,7 +27,8 @@ A free, open-source ephemeris for astrology and astronomy software, by [AlifAstr
   the house position of any point.
 - 36 ayanamsas and sidereal positions (`docs/AYANAMSAS.md`). "Lahiri (JHora)" is Spica at 180 degrees and matches
   518 JHora charts to 0.02 arcsecond.
-- 9,827 fixed stars (Hipparcos) with 411 official IAU names, proper motion and parallax.
+- 9,827 fixed stars (Hipparcos) with 411 official IAU names, proper motion, parallax and measured colour
+  (B-V index).
 - Mean and true lunar node, mean and osculating lunar apogee (Black Moon Lilith).
 - Chiron, Pholus, Ceres, Pallas, Juno and Vesta from NASA's current orbit solutions (1800 to 2200).
 - 18 hypothetical bodies: the Uranian planets, Transpluto, Harrington's Planet X, the old Neptune and Pluto
